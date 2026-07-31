@@ -2,33 +2,32 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-    id("fabric-loom") version "1.17-SNAPSHOT"
+    id("net.fabricmc.fabric-loom") version "1.17-SNAPSHOT"
     id("maven-publish")
-    id("org.jetbrains.kotlin.jvm") version "2.3.0"
+    id("org.jetbrains.kotlin.jvm") version "2.4.10"
 }
 
-version = project.properties["mod_version"]!!
-group = project.properties["maven_group"]!!
+version = project.property("mod_version")!!
+group = project.property("maven_group")!!
 
 base {
-    archivesName = project.properties["archives_base_name"].toString()
+    archivesName = project.property("archives_base_name").toString()
 }
 
 repositories {
-    maven { url = uri("https://masa.dy.fi/maven") }
-    maven { url = uri("https://jitpack.io") }
+    maven { url = uri("https://masa.dy.fi/maven/sakura-ryoko") }
+    maven { url = uri("https://maven.fallenbreath.me/releases") }
 }
 
 dependencies {
-    minecraft("com.mojang:minecraft:${project.properties["minecraft_version"]}")
-    mappings("net.fabricmc:yarn:${project.properties["yarn_mappings"]}:v2")
-    modImplementation("net.fabricmc:fabric-loader:${project.properties["loader_version"]}")
+    minecraft("com.mojang:minecraft:${project.property("minecraft_version")}")
+    implementation("net.fabricmc:fabric-loader:${project.property("loader_version")}")
 
-    modImplementation("net.fabricmc:fabric-language-kotlin:${project.properties["fabric_kotlin_version"]}")
-    // modImplementation("fi.dy.masa.malilib:malilib-fabric-1.20.6:${project.properties["malilib_version"]}")
-    modImplementation("com.github.sakura-ryoko:malilib:${project.properties["sr_malilib_tag"]}")
+    implementation("net.fabricmc:fabric-language-kotlin:${project.property("fabric_kotlin_version")}")
+    implementation("fi.dy.masa.malilib:malilib-fabric-${project.property("minecraft_version")}:${project.property("malilib_version")}")
+    include(implementation("me.fallenbreath:conditional-mixin-fabric:${project.property("conditionalmixin_version")}")!!)
 
-    modImplementation("net.fabricmc.fabric-api:fabric-api:${project.properties["fabric_version"]}")
+    implementation("net.fabricmc.fabric-api:fabric-api:${project.property("fabric_version")}")
 
     testImplementation(kotlin("test"))
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -40,7 +39,7 @@ tasks.test {
 
 tasks.processResources {
     val expandMap = mapOf(
-        "mod_id" to project.properties["mod_id"].toString(),
+        "mod_id" to project.property("mod_id").toString(),
         "version" to project.version.toString()
     )
 
@@ -52,12 +51,12 @@ tasks.processResources {
 }
 
 tasks.withType<JavaCompile>().configureEach {
-    options.release = 21
+    options.release = 25
 }
 
 tasks.withType<KotlinCompile>().all {
     compilerOptions {
-        jvmTarget = JvmTarget.JVM_21
+        jvmTarget = JvmTarget.JVM_25
     }
 }
 
@@ -67,16 +66,11 @@ tasks.jar {
     }
 }
 
-tasks.wrapper {
-    gradleVersion = "8.9"
-    distributionType = Wrapper.DistributionType.ALL
-}
-
 java {
     withSourcesJar()
 
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
 }
 
 publishing {
