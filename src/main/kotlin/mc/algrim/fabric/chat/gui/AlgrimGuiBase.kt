@@ -1,6 +1,6 @@
 /*
  * This file is part of Algrim Chat, a chat styling fabric mod.
- * Copyright (C) 2023-2025.
+ * Copyright (C) 2023-2026.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License
@@ -18,13 +18,13 @@
 package mc.algrim.fabric.chat.gui
 
 import fi.dy.masa.malilib.gui.GuiBase
-import net.minecraft.client.gui.DrawContext
-import net.minecraft.client.gui.widget.TextWidget
+import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.components.StringWidget
 
 open class AlgrimGuiBase : GuiBase() {
-    private val textWidgets = mutableListOf<TextWidget>()
+    private val textWidgets = mutableListOf<StringWidget>()
 
-    fun addTextWidget(textWidget: TextWidget): TextWidget {
+    fun addTextWidget(textWidget: StringWidget): StringWidget {
         textWidgets.add(textWidget)
         return textWidget
     }
@@ -33,7 +33,7 @@ open class AlgrimGuiBase : GuiBase() {
         textWidgets.clear()
     }
 
-    fun removeTextWidget(textWidget: TextWidget): Boolean {
+    fun removeTextWidget(textWidget: StringWidget): Boolean {
         return textWidgets.remove(textWidget)
     }
 
@@ -42,11 +42,11 @@ open class AlgrimGuiBase : GuiBase() {
         clearTextWidgets()
     }
 
-    override fun render(drawContext: DrawContext, mouseX: Int, mouseY: Int, partialTicks: Float) {
-        super.render(drawContext, mouseX, mouseY, partialTicks)
+    override fun extractRenderState(drawContext: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) {
+        super.extractRenderState(drawContext, mouseX, mouseY, partialTicks)
         for (textWidget in textWidgets) {
-            drawContext.drawText(
-                this.textRenderer,
+            drawContext.text(
+                this.font,
                 textWidget.message,
                 textWidget.x,
                 textWidget.y,

@@ -1,6 +1,6 @@
 /*
  * This file is part of Algrim Chat, a chat styling fabric mod.
- * Copyright (C) 2023.
+ * Copyright (C) 2023-2026.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License
@@ -17,14 +17,15 @@
 
 package mc.algrim.fabric.chat
 
-import net.minecraft.text.TextColor
-import net.minecraft.text.Style as MinecraftStyle
+
+import net.minecraft.network.chat.TextColor
+import net.minecraft.network.chat.Style as MinecraftStyle
 
 object StyleUtils {
     val strippedStyle: MinecraftStyle = MinecraftStyle.EMPTY
         .withBold(false)
         .withItalic(false)
-        .withUnderline(false)
+        .withUnderlined(false)
         .withStrikethrough(false)
         .withObfuscated(false)
 
@@ -48,10 +49,10 @@ object StyleUtils {
             style = when (if (opt) arg else arg.substring(1)) {
                 "bold", "b" -> style.withBold(opt)
                 "italic", "it", "i" -> style.withItalic(opt)
-                "underline", "u" -> style.withUnderline(opt)
+                "underline", "u" -> style.withUnderlined(opt)
                 "strikethrough", "s" -> style.withStrikethrough(opt)
                 "obfuscate", "o" -> style.withObfuscated(opt)
-                else -> TextColor.parse(arg)
+                else -> TextColor.parseColor(arg)
                     .map { style.withColor(it) }
                     .result()
                     .orElse(MinecraftStyle.EMPTY)

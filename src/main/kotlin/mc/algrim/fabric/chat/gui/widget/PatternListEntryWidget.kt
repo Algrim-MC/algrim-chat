@@ -101,7 +101,7 @@ class PatternListEntryWidget(
     private fun createLabel(x: Int, y: Int, width: Int, colour: Int, text: String): WidgetLabel {
         val textWidth = this.getStringWidth(text)
         val labelValue = if (textWidth > width) {
-            this.textRenderer.trimToWidth(text, width - 10) + "…"
+            this.textRenderer.plainSubstrByWidth(text, width - 10) + "…"
         } else text
 
         val label = WidgetLabel(x, y, width, 10, colour, labelValue)

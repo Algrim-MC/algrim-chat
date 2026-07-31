@@ -1,6 +1,6 @@
 /*
  * This file is part of Algrim Chat, a chat styling fabric mod.
- * Copyright (C) 2023-2025.
+ * Copyright (C) 2023-2026.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License
@@ -30,9 +30,9 @@ import mc.algrim.fabric.chat.config.Config
 import mc.algrim.fabric.chat.config.option.PatternOption
 import mc.algrim.fabric.chat.gui.data.PatternScope
 import mc.algrim.fabric.chat.gui.widget.GuiTextField
-import net.minecraft.client.gui.widget.TextWidget
-import net.minecraft.screen.ScreenTexts
-import net.minecraft.text.Text
+import net.minecraft.client.gui.components.StringWidget
+import net.minecraft.network.chat.CommonComponents
+import net.minecraft.network.chat.Component
 
 class NewPatternGui(
     private var name: String = "",
@@ -44,7 +44,7 @@ class NewPatternGui(
 
     private var testMsgStr = ""
 
-    private var resultText: Text = ScreenTexts.EMPTY
+    private var resultText: Component = CommonComponents.EMPTY
         set(value) {
             field = value
             initGui()
@@ -61,7 +61,7 @@ class NewPatternGui(
         val nameLabel = createTextLabel(stdMargin, y, "Name")
         y += nameLabel.height + 2
         val nameTextField = createTextField(stdMargin, y, this.width - stdMargin * 2, name) { f ->
-            name = f.text; return@createTextField true
+            name = f.value; return@createTextField true
         }
         y += nameTextField.height + stdMargin
 
@@ -69,7 +69,7 @@ class NewPatternGui(
         y += patternLabel.height + 2
 
         val patternTextField = createTextField(stdMargin, y, this.width - stdMargin * 2, patternStr) { f ->
-            patternStr = f.text; return@createTextField true
+            patternStr = f.value; return@createTextField true
         }
         y += patternTextField.height + stdMargin
 
@@ -82,7 +82,7 @@ class NewPatternGui(
             y,
             this.width - testButton.width - 2 - stdMargin * 2,
             testMsgStr
-        ) { f -> testMsgStr = f.text; return@createTextField true }
+        ) { f -> testMsgStr = f.value; return@createTextField true }
         testButton.x -= testButton.width
         y += testTextField.height + stdMargin
 
@@ -151,7 +151,7 @@ class NewPatternGui(
         try {
             if (patternStr == "") {
                 showMessage("No pattern to test.")
-                this.resultText = ScreenTexts.EMPTY
+                this.resultText = CommonComponents.EMPTY
                 return
             }
 
@@ -160,7 +160,7 @@ class NewPatternGui(
 
             if (CSP == null || CSP.size != testMsgStr.length) {
                 showMessage("This pattern didn't match the test message.")
-                this.resultText = ScreenTexts.EMPTY
+                this.resultText = CommonComponents.EMPTY
                 return
             }
 
@@ -170,8 +170,8 @@ class NewPatternGui(
         }
     }
 
-    private fun createTextWidget(x: Int, y: Int, text: Text): TextWidget {
-        val textWidget = TextWidget(x, y, -1, 10, text, this.textRenderer)
+    private fun createTextWidget(x: Int, y: Int, text: Component): StringWidget {
+        val textWidget = StringWidget(x, y, -1, 10, text, this.font)
         this.addTextWidget(textWidget)
 
         return textWidget
@@ -192,8 +192,8 @@ class NewPatternGui(
         text: String,
         listener: ITextFieldListener<GuiTextFieldGeneric>
     ): GuiTextFieldGeneric {
-        val textField = GuiTextField(x, y, width, stdWidgetHeight, this.textRenderer)
-        textField.text = text
+        val textField = GuiTextField(x, y, width, stdWidgetHeight, this.font)
+        textField.value = text
         this.addTextField(textField, listener)
 
         return textField

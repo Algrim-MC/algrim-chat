@@ -1,6 +1,6 @@
 /*
  * This file is part of Algrim Chat, a chat styling fabric mod.
- * Copyright (C) 2023-2025.
+ * Copyright (C) 2023-2026.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License
@@ -18,9 +18,9 @@
 package mc.algrim.fabric.chat
 
 import mc.algrim.fabric.chat.components.Pattern
-import net.minecraft.text.Style
-import net.minecraft.text.Text
-import net.minecraft.text.TextColor
+import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.Style
+import net.minecraft.network.chat.TextColor
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.TestInstance
 import org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS
@@ -43,17 +43,18 @@ class ChatProcessorTest {
     fun testMod() {
         // [MOD] Barry: Stuff a mod named Barry would say.
         val modMessage =
-            Text.literal("[MOD]").append(" ").append("Barry").append(": ").append("Stuff a mod named Barry would say.")
+            Component.literal("[MOD]").append(" ").append("Barry").append(": ")
+                .append("Stuff a mod named Barry would say.")
         val styledModMessage = ChatProcessor.execute(modMessage)
         val actualModMsgStyles = mutableListOf<Pair<String, Style>>()
 
         val expectedModMsgStyles = listOf(
             "[MOD] " to Style.EMPTY.withColor(colourOrThrow("#821212")),
             "Barry" to StyleUtils.strippedStyle.withColor(colourOrThrow("#00FFFF"))
-                .withParent(StyleUtils.strippedStyle),
+                .applyTo(StyleUtils.strippedStyle),
             ": " to Style.EMPTY,
             "Stuff a mod named Barry would say." to StyleUtils.strippedStyle.withColor(colourOrThrow("white"))
-                .withParent(StyleUtils.strippedStyle)
+                .applyTo(StyleUtils.strippedStyle)
         )
 
 
@@ -69,16 +70,16 @@ class ChatProcessorTest {
     @Test
     fun testPlayer() {
         // Carl: Stuff a player named Carl would say.
-        val playerMsg = Text.literal("Carl").append(": ").append("Stuff a player named Carl would say.")
+        val playerMsg = Component.literal("Carl").append(": ").append("Stuff a player named Carl would say.")
         val styledPlayerMsg = ChatProcessor.execute(playerMsg)
         val actualPlayMsgStyles = mutableListOf<Pair<String, Style>>()
 
         val expectedPlayerMsgStyles = listOf(
             "Carl" to Style.EMPTY.withColor(colourOrThrow("#00FFFF"))
-                .withParent(StyleUtils.strippedStyle),
+                .applyTo(StyleUtils.strippedStyle),
             ": " to Style.EMPTY,
             "Stuff a player named Carl would say." to Style.EMPTY.withColor(colourOrThrow("white"))
-                .withParent(StyleUtils.strippedStyle)
+                .applyTo(StyleUtils.strippedStyle)
         )
 
 
@@ -90,5 +91,5 @@ class ChatProcessorTest {
         assertContentEquals(expectedPlayerMsgStyles, actualPlayMsgStyles)
     }
 
-    private fun colourOrThrow(name: String) = TextColor.parse(name).orThrow
+    private fun colourOrThrow(name: String) = TextColor.parseColor(name).orThrow
 }

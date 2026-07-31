@@ -25,7 +25,6 @@ dependencies {
 
     implementation("net.fabricmc:fabric-language-kotlin:${project.property("fabric_kotlin_version")}")
     implementation("fi.dy.masa.malilib:malilib-fabric-${project.property("minecraft_version")}:${project.property("malilib_version")}")
-    include(implementation("me.fallenbreath:conditional-mixin-fabric:${project.property("conditionalmixin_version")}")!!)
 
     implementation("net.fabricmc.fabric-api:fabric-api:${project.property("fabric_version")}")
 

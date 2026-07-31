@@ -19,16 +19,16 @@ package mc.algrim.fabric.chat
 
 import mc.algrim.fabric.chat.AlgrimChat.logger
 import mc.algrim.fabric.chat.components.Pattern
-import net.minecraft.text.MutableText
-import net.minecraft.text.Style
-import net.minecraft.text.Text
+import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.MutableComponent
+import net.minecraft.network.chat.Style
 import java.util.*
 
 object ChatProcessor {
     var enabled = false
     val patterns = ArrayList<Pattern>()
 
-    fun execute(message: Text): Text {
+    fun execute(message: Component): Component {
         if (!enabled) return message
 
         val messageContent = message.string
@@ -58,7 +58,7 @@ object ChatProcessor {
         return message
     }
 
-    private fun messageToCharStylePair(message: Text): ArrayList<Pair<Char, Style>> {
+    private fun messageToCharStylePair(message: Component): ArrayList<Pair<Char, Style>> {
         val messageCSPs = ArrayList<Pair<Char, Style>>()
 
         message.visit({ style: Style, content: String ->
@@ -84,13 +84,13 @@ object ChatProcessor {
                 return false
             }
 
-            messageCSPs[i] = msgChar to patStyle.withParent(msgStyle)
+            messageCSPs[i] = msgChar to patStyle.applyTo(msgStyle)
         }
 
         return true
     }
 
-    fun aggregateCSPs(messageCSPs: MutableList<Pair<Char, Style>>): Text {
+    fun aggregateCSPs(messageCSPs: MutableList<Pair<Char, Style>>): Component {
         return messageCSPs.fold(mutableListOf<Pair<StringBuilder, Style>>()) { acc, (char, style) ->
             acc.lastOrNull()?.let { (sb, prevStyle) ->
                 if (prevStyle == style) {
@@ -101,7 +101,7 @@ object ChatProcessor {
 
             acc.add(StringBuilder().append(char) to style)
             acc
-        }.flatMap { (sb, style) -> Text.literal(sb.toString()).getWithStyle(style) }
-            .fold(Text.empty()) { acc: MutableText, text: Text -> acc.append(text) }
+        }.map { (sb, style) -> Component.literal(sb.toString()).withStyle(style) }
+            .fold(Component.empty()) { acc: MutableComponent, text: Component -> acc.append(text) }
     }
 }

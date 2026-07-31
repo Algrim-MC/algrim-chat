@@ -1,6 +1,6 @@
 /*
  * This file is part of Algrim Chat, a chat styling fabric mod.
- * Copyright (C) 2023.
+ * Copyright (C) 2023-2026.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License
@@ -23,7 +23,7 @@ import com.google.gson.JsonObject
 import fi.dy.masa.malilib.config.ConfigUtils
 import fi.dy.masa.malilib.config.IConfigBase
 import fi.dy.masa.malilib.config.IConfigHandler
-import fi.dy.masa.malilib.util.JsonUtils
+import fi.dy.masa.malilib.util.data.json.JsonUtils
 import mc.algrim.fabric.chat.AlgrimChat
 import mc.algrim.fabric.chat.config.option.PatternOption
 import java.io.File
@@ -34,7 +34,7 @@ abstract class ConfigFile(val configFile: File) : IConfigHandler {
 
     override fun load() {
         if (configFile.exists() && configFile.isFile() && configFile.canRead()) {
-            val element: JsonElement? = JsonUtils.parseJsonFile(configFile)
+            val element: JsonElement? = JsonUtils.parseJsonFile(configFile.toPath())
             if (element != null && element.isJsonObject) {
                 var root = element.asJsonObject
 
@@ -64,7 +64,7 @@ abstract class ConfigFile(val configFile: File) : IConfigHandler {
 
             root.addProperty("version", this.version)
 
-            JsonUtils.writeJsonToFile(root, configFile)
+            JsonUtils.writeJsonToFile(root, configFile.toPath())
         }
     }
 

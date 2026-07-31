@@ -1,6 +1,6 @@
 /*
  * This file is part of Algrim Chat, a chat styling fabric mod.
- * Copyright (C) 2023-2024.
+ * Copyright (C) 2023-2026.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License
@@ -19,26 +19,26 @@ package mc.algrim.fabric.chat.mixin;
 
 import mc.algrim.fabric.chat.AlgrimChat;
 import mc.algrim.fabric.chat.ChatProcessor;
-import net.minecraft.client.gui.hud.ChatHud;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.components.ChatComponent;
+import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-@Mixin(ChatHud.class)
+@Mixin(ChatComponent.class)
 public class ChatHudMixin {
 
     @ModifyVariable(
-        method = "addMessage(Lnet/minecraft/text/Text;Lnet/minecraft/network/message/MessageSignatureData;Lnet/minecraft/client/gui/hud/MessageIndicator;)V",
+        method = "addMessage",
         at = @At("HEAD"),
-        argsOnly = true
-    )
-    private Text onClientChat(Text message) {
+        argsOnly = true,
+        name = "contents")
+    private Component onClientChat(Component contents) {
         try {
-            return ChatProcessor.INSTANCE.execute(message);
+            return ChatProcessor.INSTANCE.execute(contents);
         } catch (Exception e) {
             AlgrimChat.getLogger().error("There was an error applying style", e);
-            return message;
+            return contents;
         }
     }
 }

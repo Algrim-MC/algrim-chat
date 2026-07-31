@@ -18,9 +18,9 @@
 package mc.algrim.fabric.chat.gui.widget
 
 import fi.dy.masa.malilib.gui.GuiTextFieldGeneric
-import net.minecraft.client.font.TextRenderer
+import net.minecraft.client.gui.Font
 
-class GuiTextField(x: Int, y: Int, width: Int, height: Int, textRenderer: TextRenderer?) :
+class GuiTextField(x: Int, y: Int, width: Int, height: Int, textRenderer: Font?) :
     GuiTextFieldGeneric(x, y, width, height, textRenderer) {
 
     init {

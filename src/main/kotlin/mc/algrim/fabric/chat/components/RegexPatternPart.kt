@@ -1,6 +1,6 @@
 /*
  * This file is part of Algrim Chat, a chat styling fabric mod.
- * Copyright (C) 2023-2024.
+ * Copyright (C) 2023-2026.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License
@@ -17,7 +17,7 @@
 
 package mc.algrim.fabric.chat.components
 
-import net.minecraft.text.Style
+import net.minecraft.network.chat.Style
 
 class RegexPatternPart(override val pattern: String, override val index: Int) : PatternPart {
     override val value: String

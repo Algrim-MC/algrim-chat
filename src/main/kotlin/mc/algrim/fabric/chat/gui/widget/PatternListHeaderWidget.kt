@@ -1,6 +1,6 @@
 /*
  * This file is part of Algrim Chat, a chat styling fabric mod.
- * Copyright (C) 2024-2025.
+ * Copyright (C) 2024-2026.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License
@@ -51,7 +51,7 @@ class PatternListHeaderWidget(
     private fun createLabel(x: Int, y: Int, width: Int, colour: Int, text: String): WidgetLabel {
         val textWidth = this.getStringWidth(text)
         val labelValue = if (textWidth > width) {
-            this.textRenderer.trimToWidth(text, width - 10) + "…"
+            this.textRenderer.plainSubstrByWidth(text, width - 10) + "…"
         } else text
 
         val label = WidgetLabel(x, y, width, 10, colour, labelValue)

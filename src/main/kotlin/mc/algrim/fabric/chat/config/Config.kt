@@ -1,6 +1,6 @@
 /*
  * This file is part of Algrim Chat, a chat styling fabric mod.
- * Copyright (C) 2023-2025.
+ * Copyright (C) 2023-2026.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License
@@ -26,8 +26,8 @@ import mc.algrim.fabric.chat.AlgrimChat
 import mc.algrim.fabric.chat.AlgrimChat.MOD_ID
 import mc.algrim.fabric.chat.ChatProcessor
 import mc.algrim.fabric.chat.components.Pattern
-import net.minecraft.client.MinecraftClient
-import net.minecraft.client.world.ClientWorld
+import net.minecraft.client.Minecraft
+import net.minecraft.client.multiplayer.ClientLevel
 import java.io.File
 
 object Config : IWorldLoadListener {
@@ -65,13 +65,13 @@ object Config : IWorldLoadListener {
     }
 
     private fun getGlobalConfigFile(): File {
-        return FileUtils.getConfigDirectoryAsPath()
+        return FileUtils.getConfigDirectory()
             .resolve("$MOD_ID.json")
             .toFile()
     }
 
     private fun getServerConfigFile(): File {
-        val configDir = FileUtils.getConfigDirectoryAsPath()
+        val configDir = FileUtils.getConfigDirectory()
             .resolve(MOD_ID)
             .toFile()
 
@@ -82,13 +82,13 @@ object Config : IWorldLoadListener {
         return File(configDir, StringUtils.getStorageFileName(true, "", ".json", "_unknown"))
     }
 
-    override fun onWorldLoadPre(worldBefore: ClientWorld?, worldAfter: ClientWorld?, mc: MinecraftClient) {
+    override fun onWorldLoadPre(worldBefore: ClientLevel?, worldAfter: ClientLevel?, mc: Minecraft) {
         if (worldBefore != null && worldAfter == null) {
             serverConfig?.save()
         }
     }
 
-    override fun onWorldLoadPost(worldBefore: ClientWorld?, worldAfter: ClientWorld?, mc: MinecraftClient) {
+    override fun onWorldLoadPost(worldBefore: ClientLevel?, worldAfter: ClientLevel?, mc: Minecraft) {
         if (worldBefore == null && worldAfter != null) {
             val newServerConfig = ServerConfigFile(getServerConfigFile())
             serverConfig = newServerConfig

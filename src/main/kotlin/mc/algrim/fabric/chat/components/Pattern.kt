@@ -17,7 +17,7 @@
 
 package mc.algrim.fabric.chat.components
 
-import net.minecraft.text.Style
+import net.minecraft.network.chat.Style
 
 
 class Pattern(val parts: Array<PatternPart>) {
