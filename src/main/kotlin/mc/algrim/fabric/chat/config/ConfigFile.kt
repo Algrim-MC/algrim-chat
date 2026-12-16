@@ -46,7 +46,7 @@ abstract class ConfigFile(val configFile: File) : IConfigHandler {
                     root = handleUpdate(fileVersion, root)
                 }
 
-                for ((category, options) in categories) {
+                for ([category, options] in categories) {
                     ConfigUtils.readConfigBase(root, category, options)
                 }
             }
@@ -58,7 +58,7 @@ abstract class ConfigFile(val configFile: File) : IConfigHandler {
         if (configFile.parentFile.exists() && configFile.parentFile.isDirectory() || configFile.parentFile.mkdirs()) {
             val root = JsonObject()
 
-            for ((category, options) in categories) {
+            for ([category, options] in categories) {
                 ConfigUtils.writeConfigBase(root, category, options)
             }
 

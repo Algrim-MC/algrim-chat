@@ -34,8 +34,8 @@ class LiteralPatternPart(
         val stringLiteralBuilder = StringBuilder()
         var escapeCharCount = 0
 
-        for ((i, char) in remainder.toCharArray().withIndex()) {
-            val escaped = if (i > 0) remainder[i - 1] == '\\' else false
+        for ([i, char] in remainder.toCharArray().withIndex()) {
+            val escaped = i > 0 && remainder[i - 1] == '\\'
 
             if (!escaped && char == '\\') {
                 escapeCharCount++

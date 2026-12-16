@@ -33,13 +33,13 @@ class RegexPatternPart(override val pattern: String, override val index: Int) : 
         if (remainder.length < 2)
             throw IllegalArgumentException("Pattern '$pattern', is invalid. Unexpected end of pattern.")
 
-        for ((i, char) in remainder.toCharArray().withIndex()) {
+        for ([i, char] in remainder.toCharArray().withIndex()) {
             if (i == 0) {
                 if (char != openChar) throw IllegalArgumentException("Pattern '$pattern', invalid open char, should be '$openChar'")
                 else continue
             }
 
-            val escaped = if (i > 0) remainder[i - 1] == '\\' else false
+            val escaped = i > 0 && remainder[i - 1] == '\\'
 
             if (!escaped && char == closeChar) {
                 partLength = i + 1

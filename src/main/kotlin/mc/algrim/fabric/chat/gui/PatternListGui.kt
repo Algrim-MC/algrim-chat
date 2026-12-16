@@ -1,6 +1,6 @@
 /*
  * This file is part of Algrim Chat, a chat styling fabric mod.
- * Copyright (C) 2023-2024.
+ * Copyright (C) 2023-2026.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License
@@ -17,7 +17,6 @@
 
 package mc.algrim.fabric.chat.gui
 
-import fi.dy.masa.malilib.gui.GuiBase
 import fi.dy.masa.malilib.gui.GuiListBase
 import mc.algrim.fabric.chat.config.Config
 import mc.algrim.fabric.chat.gui.data.*
@@ -83,7 +82,7 @@ class PatternListGui : GuiListBase<PatternListEntryData, PatternListEntryWidget,
 
     private fun onTabChanged(tabId: ConfigTabWidget.TabId) {
         if (tabId != ConfigTabWidget.TabId.PATTERNS) {
-            GuiBase.openGui(ConfigGui())
+            openGui(ConfigGui())
         } else {
             this.reCreateListWidget()
             this.getListWidget()?.resetScrollbarPosition()
@@ -96,7 +95,7 @@ class PatternListGui : GuiListBase<PatternListEntryData, PatternListEntryWidget,
         listItem: PatternListEntryWidget, entryData: PatternListEntryData, buttonId: PatternListEntryWidget.ButtonId
     ) {
 
-        val (index, relativePatterns) =
+        val [index, relativePatterns] =
             if (entryData is PatternEntryData) {
                 entryData.index to when (entryData.scope) {
                     PatternScope.GLOBAL -> globalPatterns

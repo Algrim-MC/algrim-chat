@@ -83,7 +83,7 @@ class Pattern(val parts: Array<PatternPart>) {
                 if (++loopCount > 2500) throw IllegalArgumentException("Pattern has exceeded the maximum number of iterations")
 
                 val char = patternString[i]
-                val escaped = if (i > 0) patternString[i - 1] == '\\' else false
+                val escaped = i > 0 && patternString[i - 1] == '\\'
 
                 if (!escaped) {
                     val part: PatternPart = when (char) {

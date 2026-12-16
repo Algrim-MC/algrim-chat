@@ -76,8 +76,8 @@ object ChatProcessor {
         patternCSPs: Array<Pair<Char, Style>>
     ): Boolean {
         for (i in patternCSPs.indices) {
-            val (msgChar, msgStyle) = messageCSPs[i]
-            val (patChar, patStyle) = patternCSPs[i]
+            val [msgChar, msgStyle] = messageCSPs[i]
+            val [patChar, patStyle] = patternCSPs[i]
 
             if (msgChar != patChar) {
                 logger.debug("Pattern char {} didn't match {}", msgChar, patChar)
@@ -91,8 +91,8 @@ object ChatProcessor {
     }
 
     fun aggregateCSPs(messageCSPs: MutableList<Pair<Char, Style>>): Component {
-        return messageCSPs.fold(mutableListOf<Pair<StringBuilder, Style>>()) { acc, (char, style) ->
-            acc.lastOrNull()?.let { (sb, prevStyle) ->
+        return messageCSPs.fold(mutableListOf<Pair<StringBuilder, Style>>()) { acc, [char, style] ->
+            acc.lastOrNull()?.let { [sb, prevStyle] ->
                 if (prevStyle == style) {
                     sb.append(char)
                     return@fold acc
@@ -101,7 +101,7 @@ object ChatProcessor {
 
             acc.add(StringBuilder().append(char) to style)
             acc
-        }.map { (sb, style) -> Component.literal(sb.toString()).withStyle(style) }
+        }.map { [sb, style] -> Component.literal(sb.toString()).withStyle(style) }
             .fold(Component.empty()) { acc: MutableComponent, text: Component -> acc.append(text) }
     }
 }

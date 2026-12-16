@@ -1,6 +1,6 @@
 /*
  * This file is part of Algrim Chat, a chat styling fabric mod.
- * Copyright (C) 2023.
+ * Copyright (C) 2023-2026.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License
@@ -17,7 +17,6 @@
 
 package mc.algrim.fabric.chat.gui
 
-import fi.dy.masa.malilib.gui.GuiBase
 import fi.dy.masa.malilib.gui.GuiConfigsBase
 import mc.algrim.fabric.chat.AlgrimChat.MOD_ID
 import mc.algrim.fabric.chat.config.Config
@@ -31,7 +30,7 @@ class ConfigGui : GuiConfigsBase(10, 50, MOD_ID, null, "AlgrimChat Configs") {
 
     fun onTabChanged(tabId: ConfigTabWidget.TabId) {
         if (tabId == ConfigTabWidget.TabId.PATTERNS) {
-            GuiBase.openGui(PatternListGui())
+            openGui(PatternListGui())
         } else {
             this.reCreateListWidget()
             this.getListWidget()?.resetScrollbarPosition()
@@ -49,7 +48,7 @@ class ConfigGui : GuiConfigsBase(10, 50, MOD_ID, null, "AlgrimChat Configs") {
             ConfigTabWidget.TabId.GLOBAL -> ConfigOptionWrapper.createFor(Config.globalConfig.guiOptions)
             ConfigTabWidget.TabId.SERVER -> ConfigOptionWrapper.createFor(Config.serverConfig!!.guiOptions)
             else -> {
-                GuiBase.openGui(PatternListGui()); return mutableListOf()
+                openGui(PatternListGui()); mutableListOf()
             }
         }
     }
