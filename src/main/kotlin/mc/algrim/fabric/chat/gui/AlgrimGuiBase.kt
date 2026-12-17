@@ -42,10 +42,10 @@ open class AlgrimGuiBase : GuiBase() {
         clearTextWidgets()
     }
 
-    override fun extractRenderState(drawContext: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) {
-        super.extractRenderState(drawContext, mouseX, mouseY, partialTicks)
+    override fun extractRenderState(extractor: GuiGraphicsExtractor) {
+        super.extractRenderState(extractor)
         for (textWidget in textWidgets) {
-            drawContext.text(
+            extractor.text(
                 this.font,
                 textWidget.message,
                 textWidget.x,

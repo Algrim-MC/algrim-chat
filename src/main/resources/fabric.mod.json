@@ -29,10 +29,10 @@
     }
   ],
   "depends": {
-    "fabricloader": ">=0.19.3",
-    "minecraft": "26.2",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.4",
     "java": ">=25",
-    "fabric-language-kotlin": ">=1.13.13",
-    "malilib": ">=0.29.2"
+    "fabric-language-kotlin": ">=1.14.4",
+    "malilib": ">=0.31.0"
   }
 }

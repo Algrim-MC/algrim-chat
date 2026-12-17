@@ -20,7 +20,6 @@ package mc.algrim.fabric.chat.gui
 import fi.dy.masa.malilib.gui.GuiTextFieldGeneric
 import fi.dy.masa.malilib.gui.Message
 import fi.dy.masa.malilib.gui.button.ButtonGeneric
-import fi.dy.masa.malilib.gui.button.IButtonActionListener
 import fi.dy.masa.malilib.gui.interfaces.ITextFieldListener
 import fi.dy.masa.malilib.gui.widgets.WidgetLabel
 import fi.dy.masa.malilib.util.InfoUtils
@@ -76,7 +75,7 @@ class NewPatternGui(
         val testLabel = createTextLabel(stdMargin, y, "Test Message")
         y += testLabel.height + 2
 
-        val testButton = createButton(this.width - stdMargin, y, "Test") { _, _ -> testPattern() }
+        val testButton = createButton(this.width - stdMargin, y, "Test", this::testPattern)
         val testTextField = createTextField(
             stdMargin,
             y,
@@ -92,8 +91,8 @@ class NewPatternGui(
         y += resultTextWidget.height + stdMargin
 
 
-        val saveButton = createButton(this.width - stdMargin, y, "Save") { _, _ -> save() }
-        val cancelButton = createButton(this.width - stdMargin, y, "Cancel") { _, _ -> cancel() }
+        val saveButton = createButton(this.width - stdMargin, y, "Save", this::save)
+        val cancelButton = createButton(this.width - stdMargin, y, "Cancel", this::cancel)
         saveButton.x -= cancelButton.width + saveButton.width + 2
         cancelButton.x -= cancelButton.width
     }
@@ -199,10 +198,10 @@ class NewPatternGui(
         return textField
     }
 
-    private fun createButton(x: Int, y: Int, text: String, listener: IButtonActionListener): ButtonGeneric {
+    private fun createButton(x: Int, y: Int, text: String, listener: () -> Unit): ButtonGeneric {
         val buttonWidth = getStringWidth(text) + stdMargin + 2
         val button = ButtonGeneric(x, y, buttonWidth, stdWidgetHeight, text)
-        this.addButton(button, listener)
+        this.addButton(button) { _, _ -> listener(); true }
 
         return button
     }

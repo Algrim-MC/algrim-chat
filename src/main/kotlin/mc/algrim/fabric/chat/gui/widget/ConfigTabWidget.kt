@@ -1,6 +1,6 @@
 /*
  * This file is part of Algrim Chat, a chat styling fabric mod.
- * Copyright (C) 2023.
+ * Copyright (C) 2023-2026.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License
@@ -46,7 +46,11 @@ class ConfigTabWidget(x: Int, y: Int, private val tabChangedListener: ((tabId: T
         val button = ButtonGeneric(x, this.y, width, 20, tabId.displayName)
 
         button.setEnabled(currentTab != tabId)
-        this.addButton(button) { _: ButtonBase, _: Int -> currentTab = tabId; tabChangedListener?.invoke(tabId) }
+        this.addButton(button) { _: ButtonBase, _: Int ->
+            currentTab = tabId
+            tabChangedListener?.invoke(tabId)
+            true
+        }
 
         return button
     }

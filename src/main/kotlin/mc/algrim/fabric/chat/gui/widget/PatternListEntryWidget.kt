@@ -23,7 +23,6 @@ import fi.dy.masa.malilib.gui.button.IButtonActionListener
 import fi.dy.masa.malilib.gui.widgets.WidgetLabel
 import fi.dy.masa.malilib.gui.widgets.WidgetListEntryBase
 import fi.dy.masa.malilib.render.GuiContext
-import fi.dy.masa.malilib.render.RenderUtils
 import mc.algrim.fabric.chat.gui.data.EmptyEntryData
 import mc.algrim.fabric.chat.gui.data.PatternEntryData
 import mc.algrim.fabric.chat.gui.data.PatternListEntryData
@@ -124,16 +123,15 @@ class PatternListEntryWidget(
         eventHandler?.invoke(this, entry!!, buttonId)
     }
 
-    override fun render(ctx: GuiContext?, mouseX: Int, mouseY: Int, selected: Boolean) {
-        RenderUtils.drawRect(
-            ctx,
+    override fun render(ctx: GuiContext?, selected: Boolean) {
+        ctx?.drawRect(
             this.x,
             this.y,
             this.width - 10,
             this.height,
             (if (listIndex % 2 == 0) 0xA0101010 else 0xA0303030).toInt()
         )
-        super.render(ctx, mouseX, mouseY, selected)
+        super.render(ctx, selected)
     }
 
     enum class ButtonId(val displayName: String) {

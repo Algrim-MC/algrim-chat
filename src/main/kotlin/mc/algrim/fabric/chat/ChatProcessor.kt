@@ -61,12 +61,13 @@ object ChatProcessor {
     private fun messageToCharStylePair(message: Component): ArrayList<Pair<Char, Style>> {
         val messageCSPs = ArrayList<Pair<Char, Style>>()
 
-        message.visit({ style: Style, content: String ->
+        message.visitWithoutResult({ style: Style, content: String ->
             for (char in content) {
                 messageCSPs.add(char to style)
             }
-            Optional.empty<Any?>()
+            Optional.empty()
         }, Style.EMPTY)
+
 
         return messageCSPs
     }

@@ -58,10 +58,10 @@ class ChatProcessorTest {
         )
 
 
-        styledModMessage.visit({ style: Style, content: String ->
+        styledModMessage.visitWithoutResult({ style: Style, content: String ->
             println("$content $style")
             actualModMsgStyles.add(content to style)
-            Optional.empty<Any?>()
+            Optional.empty()
         }, Style.EMPTY)
 
         assertContentEquals(expectedModMsgStyles, actualModMsgStyles)
@@ -83,9 +83,9 @@ class ChatProcessorTest {
         )
 
 
-        styledPlayerMsg.visit({ style: Style, content: String ->
+        styledPlayerMsg.visitWithoutResult({ style: Style, content: String ->
             actualPlayMsgStyles.add(content to style)
-            Optional.empty<Any?>()
+            Optional.empty()
         }, Style.EMPTY)
 
         assertContentEquals(expectedPlayerMsgStyles, actualPlayMsgStyles)
